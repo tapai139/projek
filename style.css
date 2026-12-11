@@ -1,18 +1,22 @@
 
-/* Pengaturan Dasar */
+/* RESET DASAR */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
+    font-family: Arial, sans-serif;
     background-color: #f5f1e8;
     color: #333;
 }
 
-/* Navbar */
+/* NAVBAR */
 header {
     background-color: #402515;
     color: white;
@@ -20,29 +24,54 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 header h1 {
     color: #e9b66b;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
 }
 
-/* Hero */
+nav a:hover {
+    color: #e9b66b;
+}
+
+#logout-btn {
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* HOME */
 .hero {
-    text-align: center;
-    padding: 100px 20px;
-    background: linear-gradient(
-        rgba(0,0,0,0.5),
-        rgba(0,0,0,0.5)
-    ), url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200");
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.6),
+            rgba(0,0,0,0.6)
+        ),
+        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200");
+
     background-size: cover;
     background-position: center;
+
     color: white;
+    text-align: center;
+    padding: 110px 20px;
 }
 
 .hero h2 {
@@ -54,7 +83,7 @@ nav a {
     margin-bottom: 25px;
 }
 
-/* Tombol */
+/* TOMBOL */
 .btn {
     display: inline-block;
     background-color: #9b5c2e;
@@ -70,16 +99,51 @@ nav a {
     background-color: #70401e;
 }
 
-/* Produk */
+/* PRODUK */
 .produk {
-    padding: 50px 8%;
+    padding: 55px 8%;
     text-align: center;
 }
 
 .produk h2 {
+    color: #402515;
+    margin-bottom: 12px;
+}
+
+.deskripsi {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+/* FILTER PRODUK */
+.filter-produk {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 30px;
 }
 
+.filter-btn {
+    background-color: white;
+    color: #402515;
+    border: 1px solid #9b5c2e;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background-color: #9b5c2e;
+    color: white;
+}
+
+.filter-btn.active {
+    background-color: #402515;
+    color: white;
+}
+
+/* KARTU PRODUK */
 .product-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -91,26 +155,32 @@ nav a {
     padding: 15px;
     border-radius: 10px;
     box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
 }
 
 .product-card img {
     width: 100%;
-    height: 200px;
+    height: 210px;
     object-fit: cover;
     border-radius: 8px;
 }
 
 .product-card h3 {
-    margin: 15px 0 10px;
+    margin: 15px 0;
+    color: #402515;
 }
 
 .product-card p {
-    margin-bottom: 15px;
     color: #9b5c2e;
     font-weight: bold;
+    margin-bottom: 15px;
 }
 
-/* Keranjang */
+/* KERANJANG */
 .keranjang {
     background-color: white;
     margin: 30px 8%;
@@ -120,58 +190,149 @@ nav a {
 
 .keranjang h2 {
     margin-bottom: 20px;
+    color: #402515;
 }
 
 .cart-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid #ddd;
     gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
 }
 
 .cart-item button {
     background-color: #c0392b;
     color: white;
     border: none;
-    padding: 7px 12px;
+    padding: 8px 12px;
+    border-radius: 5px;
     cursor: pointer;
-    border-radius: 4px;
 }
 
 .keranjang h3 {
     margin: 20px 0;
 }
 
-/* Footer */
+/* LOGIN DAN REGISTRASI */
+.akun {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #eee5d8;
+}
+
+.akun-container {
+    background-color: white;
+    max-width: 400px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.akun-container h2 {
+    color: #402515;
+    margin-bottom: 25px;
+}
+
+.akun-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.akun-container input:focus {
+    outline: none;
+    border-color: #9b5c2e;
+}
+
+.akun-container .btn {
+    width: 100%;
+}
+
+.akun-container p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.akun-container a {
+    color: #9b5c2e;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#pesan-akun {
+    color: #402515;
+    font-weight: bold;
+}
+
+/* FOOTER */
 footer {
     background-color: #402515;
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 25px;
 }
 
-/* Tampilan HP */
+footer h3 {
+    color: #e9b66b;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+/* HIDDEN */
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE HP DAN TABLET */
 @media (max-width: 768px) {
+
     header {
         flex-direction: column;
-        gap: 15px;
+        text-align: center;
     }
 
-    nav a {
-        margin: 0 7px;
+    nav {
+        justify-content: center;
+        gap: 12px;
     }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
 
     .product-container {
         grid-template-columns: 1fr;
     }
 
-    .hero h2 {
-        font-size: 26px;
+    .filter-btn {
+        padding: 9px 13px;
     }
 
-    .cart-item {
-        flex-wrap: wrap;
+    .keranjang {
+        margin: 20px 4%;
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 80px 15px;
     }
 }
