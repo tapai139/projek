@@ -4,205 +4,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kopi Nusantara - E-Commerce</title>
-
+    <title>Kopi Nusantara - Toko Kopi Online</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- NAVBAR -->
     <header>
-        <h1>Kopi Nusantara</h1>
+        <nav class="navbar">
+            <h2 class="logo">☕ Kopi Nusantara</h2>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#produk">Produk</a>
-            <a href="#keranjang">Keranjang</a>
-            <a href="#akun" id="login-link">Login / Daftar</a>
+            <div class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#produk">Produk</a>
+                <a href="#keranjang">Keranjang</a>
 
-            <button id="logout-btn" hidden>
-                Logout
-            </button>
+                <span id="userInfo"></span>
+
+                <button id="loginBtn" onclick="showLogin()">Login</button>
+                <button id="logoutBtn" onclick="logout()" hidden>Logout</button>
+            </div>
         </nav>
     </header>
 
-    <!-- HOME -->
     <section class="hero" id="home">
-        <h2>Selamat Datang di Kopi Nusantara</h2>
-
-        <p>
-            Nikmati kopi terbaik dengan cita rasa khas Indonesia.
-        </p>
-
-        <a href="#produk" class="btn">
-            Belanja Sekarang
-        </a>
+        <div class="hero-content">
+            <h1>Selamat Datang di Kopi Nusantara</h1>
+            <p>Nikmati cita rasa kopi terbaik dari berbagai daerah Indonesia.</p>
+            <a href="#produk" class="btn">Belanja Sekarang</a>
+        </div>
     </section>
 
-    <!-- LOGIN DAN REGISTRASI -->
-    <section class="akun" id="akun" hidden>
+    <section class="container" id="produk">
+        <h2 class="section-title">Menu Kopi Kami</h2>
 
-        <div class="akun-container">
+        <div class="filter">
+            <button onclick="filterProduk('Semua')">Semua</button>
+            <button onclick="filterProduk('Arabika')">Arabika</button>
+            <button onclick="filterProduk('Robusta')">Robusta</button>
+            <button onclick="filterProduk('Gayo')">Gayo</button>
+            <button onclick="filterProduk('Toraja')">Toraja</button>
+            <button onclick="filterProduk('Luwak')">Luwak</button>
+        </div>
 
-            <h2 id="judul-akun">Login Pengguna</h2>
+        <div class="produk-container" id="produkContainer"></div>
+    </section>
 
-            <!-- FORM LOGIN -->
-            <form id="login-form">
+    <section class="container keranjang" id="keranjang">
+        <h2 class="section-title">Keranjang Belanja</h2>
 
-                <input
-                    type="email"
-                    id="login-email"
-                    placeholder="Masukkan Email"
-                    required
-                >
+        <div id="isiKeranjang">
+            <p>Keranjang masih kosong.</p>
+        </div>
 
-                <input
-                    type="password"
-                    id="login-password"
-                    placeholder="Masukkan Password"
-                    required
-                >
+        <h3>Total: <span id="totalHarga">Rp 0</span></h3>
+        <button class="btn" onclick="checkout()">Checkout</button>
+    </section>
 
-                <button type="submit" class="btn">
-                    Login
-                </button>
+    <section class="container auth-section" id="authSection" hidden>
+        <div class="auth-box">
+            <h2 id="authTitle">Login</h2>
 
-                <p>
-                    Belum punya akun?
-                    <a href="#" id="show-register">
-                        Daftar Sekarang
-                    </a>
-                </p>
-
-            </form>
-
-            <!-- FORM REGISTRASI -->
-            <form id="register-form" hidden>
-
+            <form id="authForm">
                 <input
                     type="text"
-                    id="register-name"
-                    placeholder="Nama Lengkap"
-                    required
+                    id="nama"
+                    placeholder="Nama lengkap"
+                    autocomplete="name"
+                    hidden
                 >
 
                 <input
                     type="email"
-                    id="register-email"
-                    placeholder="Masukkan Email"
+                    id="email"
+                    placeholder="Email"
+                    autocomplete="email"
                     required
                 >
 
                 <input
                     type="password"
-                    id="register-password"
-                    placeholder="Buat Password (minimal 6 karakter)"
+                    id="password"
+                    placeholder="Password (minimal 6 karakter)"
+                    autocomplete="current-password"
                     minlength="6"
                     required
                 >
 
-                <button type="submit" class="btn">
-                    Daftar
+                <button type="submit" class="btn" id="authSubmit">
+                    Login
                 </button>
-
-                <p>
-                    Sudah punya akun?
-                    <a href="#" id="show-login">
-                        Login Sekarang
-                    </a>
-                </p>
-
             </form>
 
-            <p id="pesan-akun"></p>
+            <p id="authSwitch">
+                Belum punya akun?
+                <a href="#" onclick="showRegister(event)">Daftar di sini</a>
+            </p>
 
+            <button class="btn btn-secondary" onclick="closeAuth()">
+                Kembali
+            </button>
         </div>
-
     </section>
 
-    <!-- PRODUK -->
-    <section class="produk" id="produk">
-
-        <h2>Produk Kopi Kami</h2>
-
-        <p class="deskripsi">
-            Pilih kopi favoritmu dari berbagai daerah Indonesia.
-        </p>
-
-        <!-- PILIHAN KATEGORI -->
-        <div class="filter-produk">
-
-            <button class="filter-btn active" data-category="Semua">
-                Semua
-            </button>
-
-            <button class="filter-btn" data-category="Arabika">
-                Arabika
-            </button>
-
-            <button class="filter-btn" data-category="Robusta">
-                Robusta
-            </button>
-
-            <button class="filter-btn" data-category="Gayo">
-                Gayo
-            </button>
-
-            <button class="filter-btn" data-category="Toraja">
-                Toraja
-            </button>
-
-            <button class="filter-btn" data-category="Luwak">
-                Luwak
-            </button>
-
-        </div>
-
-        <!-- DAFTAR PRODUK -->
-        <div class="product-container" id="product-list">
-
-        </div>
-
-    </section>
-
-    <!-- KERANJANG -->
-    <section class="keranjang" id="keranjang">
-
-        <h2>Keranjang Belanja</h2>
-
-        <div id="cart-list">
-            Keranjang masih kosong.
-        </div>
-
-        <h3>
-            Total Belanja:
-            Rp <span id="total">0</span>
-        </h3>
-
-        <button class="btn" id="checkout-btn">
-            Checkout
-        </button>
-
-    </section>
-
-    <!-- FOOTER -->
     <footer>
-
-        <h3>Kopi Nusantara</h3>
-
-        <p>
-            Menyediakan kopi pilihan asli Indonesia.
-        </p>
-
-        <p>
-            © 2026 Kopi Nusantara. All Rights Reserved.
-        </p>
-
+        <p>© 2026 Kopi Nusantara. Semua Hak Dilindungi.</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+    <!-- Library Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <!-- JavaScript website -->
+    <script src="script.js"></script>
 </body>
 </html>
