@@ -1,4 +1,74 @@
 
+/* TOMBOL LOGOUT */
+.logout-btn {
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* HALAMAN AKUN */
+.akun {
+    padding: 50px 20px;
+    background: #f5f1e8;
+    text-align: center;
+}
+
+.akun-container {
+    background: white;
+    max-width: 400px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.akun-container h2 {
+    color: #402515;
+    margin-bottom: 25px;
+}
+
+.akun-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.akun-container input:focus {
+    border-color: #9b5c2e;
+}
+
+.akun-container .btn {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.akun-container p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.akun-container a {
+    color: #9b5c2e;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#pesan-akun {
+    color: #402515;
+    font-weight: bold;
+}
+
+/* MEMASTIKAN ELEMEN HIDDEN TIDAK TAMPIL */
+[hidden] {
+    display: none !important;
+}
+
 #userInfo {
     color: #f5c27a;
     font-size: 14px;
